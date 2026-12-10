@@ -6,7 +6,7 @@ on:
     - cron: '45 11 * * 3'
 
 jobs:
-  # Updates the timestamp in README.md, which triggers a "push" event.
+  # Commits a new timestamp to README.md, to trigger a Launchpad build.
   bump_timestamp:
     permissions:
       contents: write
@@ -32,7 +32,9 @@ jobs:
           message: "bump timestamp"
           default_author: github_actions
 
+  # Pushes by GITHUB_TOKEN do not trigger "on: push", so call sync-repo directly.
   call-sync-repo:
+    needs: bump_timestamp
     uses: ./.github/workflows/sync-repo.yaml
     secrets:
       GIT_SSH_PRIVATE_KEY: ${{ secrets.GIT_SSH_PRIVATE_KEY }}
