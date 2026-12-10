@@ -29,7 +29,7 @@ apps:
       HOME: /home/$USER
       VIM: $SNAP/usr/share/nvim
       VIMRUNTIME: $SNAP/usr/share/nvim/runtime
-    desktop: usr/share/applications/nvim.desktop
+    desktop: usr/share/applications/org.neovim.nvim.desktop
 
 parts:
   nvim:
@@ -63,12 +63,11 @@ parts:
       esac
       make DESTDIR="$SNAPCRAFT_PART_INSTALL" install
       # Fix Desktop file
-      sed -i 's|^Exec=nvim|Exec=/snap/bin/nvim.nvim|' \
-        ${SNAPCRAFT_PART_INSTALL}/usr/share/applications/nvim.desktop
-      sed -i 's|^TryExec=nvim|TryExec=/snap/bin/nvim.nvim|' \
-        ${SNAPCRAFT_PART_INSTALL}/usr/share/applications/nvim.desktop
-      sed -i 's|^Icon=.*|Icon=${SNAP}/usr/share/icons/hicolor/128x128/apps/nvim.png|' \
-        ${SNAPCRAFT_PART_INSTALL}/usr/share/applications/nvim.desktop
+      sed -i \
+        -e 's|^Exec=nvim|Exec=/snap/bin/nvim.nvim|' \
+        -e 's|^TryExec=nvim|TryExec=/snap/bin/nvim.nvim|' \
+        -e 's|^Icon=.*|Icon=${SNAP}/usr/share/icons/hicolor/128x128/apps/nvim.png|' \
+        "$CRAFT_PART_INSTALL/usr/share/applications/org.neovim.nvim.desktop"
       # Fix treesitter parsers install location
       mv "$CRAFT_PART_INSTALL/usr/lib/$CRAFT_ARCH_TRIPLET/nvim/parser" "$CRAFT_PART_INSTALL/usr/share/nvim/runtime/parser"
       rmdir --ignore-fail-on-non-empty -p "$CRAFT_PART_INSTALL/usr/lib/$CRAFT_ARCH_TRIPLET/nvim"
